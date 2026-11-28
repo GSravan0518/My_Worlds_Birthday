@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Portrait Generator</title>
+</head>
+<body style="background: #111; color: #fff;">
+  <h2>Generating Luxury Portraits of Her...</h2>
+  <div id="status">Loading source image...</div>
+
+  <script>
+    const img = new Image();
+    img.src = '/assets/images/photo1.webp';
+
+    img.onload = async () => {
+      document.getElementById('status').innerText = 'Rendering portraits...';
+      const w = 800;
+      const h = 1000;
+
+      // 1. REGAL GRANDEUR (Full-length with golden aura on obsidian)
+      {
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Noir gradient background
+        const grad = ctx.createRadialGradient(w/2, h*0.45, 50, w/2, h*0.45, w*0.7);
+        grad.addColorStop(0, '#1a1815');
+        grad.addColorStop(0.5, '#0e0d0c');
+        grad.addColorStop(1, '#060607');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle luxury geometric gold lines
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.15)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(30, 30, w - 60, h - 60);
+        ctx.strokeRect(40, 40, w - 80, h - 80);
+
+        // Center gold halo behind her
+        const halo = ctx.createRadialGradient(w/2, h*0.45, 20, w/2, h*0.45, 260);
+        halo.addColorStop(0, 'rgba(212, 175, 55, 0.35)');
+        halo.addColorStop(0.6, 'rgba(212, 175, 55, 0.1)');
+        halo.addColorStop(1, 'transparent');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(w/2, h*0.45, 260, 0, Math.PI*2);
+        ctx.fill();
+
+        // Draw her full figure centered
+        const targetH = h * 0.78;
+        const targetW = (img.width / img.height) * targetH;
+        const posX = (w - targetW) / 2;
+        const posY = (h - targetH) / 2 - 10;
+
+        // Shadow under her
+        ctx.save();
+        ctx.shadowColor = 'rgba(212, 175, 55, 0.3)';
+        ctx.shadowBlur = 30;
+        ctx.drawImage(img, posX, posY, targetW, targetH);
+        ctx.restore();
+
+        // Editorial typography
+        ctx.fillStyle = '#d4af37';
+        ctx.font = '600 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.letterSpacing = '5px';
+        ctx.fillText('COLLECTION DE L\'AMOUR', w/2, 75);
+
+        ctx.font = 'italic 28px serif';
+        ctx.fillStyle = '#f7f5f0';
+        ctx.fillText('The Royal Grace', w/2, h - 75);
+
+        ctx.font = '400 12px sans-serif';
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.7)';
+        ctx.fillText('EDITION I  •  TIMELESS BEAUTY', w/2, h - 55);
+
+        await saveCanvas('her_portrait_1.png', canvas);
+      }
+
+      // 2. GOLDEN HOUR CLOSE-UP (Focus on her gentle smile & eyes)
+      {
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Warm dark luxury backdrop
+        const grad = ctx.createRadialGradient(w/2, h*0.4, 60, w/2, h*0.4, w*0.8);
+        grad.addColorStop(0, '#221914');
+        grad.addColorStop(0.5, '#120d0a');
+        grad.addColorStop(1, '#080605');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Circular warm golden spotlight behind face
+        const spot = ctx.createRadialGradient(w/2, h*0.42, 30, w/2, h*0.42, 280);
+        spot.addColorStop(0, 'rgba(243, 229, 171, 0.3)');
+        spot.addColorStop(0.7, 'rgba(212, 175, 55, 0.1)');
+        spot.addColorStop(1, 'transparent');
+        ctx.fillStyle = spot;
+        ctx.beginPath();
+        ctx.arc(w/2, h*0.42, 280, 0, Math.PI*2);
+        ctx.fill();
+
+        // Crop her face region (around top 40% of the image) and scale
+        // Her original image is 512x512. Face is approx x: 195..325, y: 35..200
+        const sx = 180;
+        const sy = 30;
+        const sWidth = 150;
+        const sHeight = 190;
+
+        const destW = 500;
+        const destH = (sHeight / sWidth) * destW;
+        const destX = (w - destW) / 2;
+        const destY = 120;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(212, 175, 55, 0.4)';
+        ctx.shadowBlur = 35;
+        ctx.drawImage(img, sx, sy, sWidth, sHeight, destX, destY, destW, destH);
+        ctx.restore();
+
+        // Soft luxury golden vignette
+        const vig = ctx.createRadialGradient(w/2, h/2, 250, w/2, h/2, w*0.7);
+        vig.addColorStop(0, 'transparent');
+        vig.addColorStop(1, 'rgba(8, 6, 5, 0.7)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+
+        // Gold border
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(30, 30, w - 60, h - 60);
+
+        // Editorial typography
+        ctx.fillStyle = '#d4af37';
+        ctx.font = '600 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.letterSpacing = '5px';
+        ctx.fillText('PORTRAIT D\'OR', w/2, 75);
+
+        ctx.font = 'italic 28px serif';
+        ctx.fillStyle = '#f7f5f0';
+        ctx.fillText('The Radiance of Her Smile', w/2, h - 75);
+
+        ctx.font = '400 12px sans-serif';
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.7)';
+        ctx.fillText('EDITION II  •  GOLDEN WARMTH', w/2, h - 55);
+
+        await saveCanvas('her_portrait_2.png', canvas);
+      }
+
+      // 3. TIMELESS NOIR & CHAMPAGNE DUOTONE (High-fashion Editorial)
+      {
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Deep noir background
+        ctx.fillStyle = '#08080a';
+        ctx.fillRect(0, 0, w, h);
+
+        // Draw portrait onto offscreen canvas for duotone processing
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = w; offCanvas.height = h;
+        const offCtx = offCanvas.getContext('2d');
+
+        const targetH = h * 0.76;
+        const targetW = (img.width / img.height) * targetH;
+        const posX = (w - targetW) / 2;
+        const posY = (h - targetH) / 2 - 10;
+        offCtx.drawImage(img, posX, posY, targetW, targetH);
+
+        const imgData = offCtx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        // Apply Champagne Gold & Obsidian duotone
+        for (let i = 0; i < data.length; i += 4) {
+          const alpha = data[i + 3];
+          if (alpha > 10) {
+            const gray = (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114) / 255;
+            // Map gray to Noir (#0c0b0a) -> Champagne (#d4af37) -> Light Ivory (#fff4dc)
+            let r, g, b;
+            if (gray < 0.5) {
+              const t = gray / 0.5;
+              r = 12 + t * (212 - 12);
+              g = 11 + t * (175 - 11);
+              b = 10 + t * (55 - 10);
+            } else {
+              const t = (gray - 0.5) / 0.5;
+              r = 212 + t * (255 - 212);
+              g = 175 + t * (244 - 175);
+              b = 55 + t * (220 - 55);
+            }
+            data[i] = r;
+            data[i + 1] = g;
+            data[i + 2] = b;
+          }
+        }
+        offCtx.putImageData(imgData, 0, 0);
+
+        // Put duotone on main canvas
+        ctx.drawImage(offCanvas, 0, 0);
+
+        // Gold frame
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.3)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(30, 30, w - 60, h - 60);
+
+        // Typography
+        ctx.fillStyle = '#d4af37';
+        ctx.font = '600 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.letterSpacing = '5px';
+        ctx.fillText('NOIR ET OR', w/2, 75);
+
+        ctx.font = 'italic 28px serif';
+        ctx.fillStyle = '#f7f5f0';
+        ctx.fillText('Timeless Sophistication', w/2, h - 75);
+
+        ctx.font = '400 12px sans-serif';
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.7)';
+        ctx.fillText('EDITION III  •  PURE HIGH FASHION', w/2, h - 55);
+
+        await saveCanvas('her_portrait_3.png', canvas);
+      }
+
+      // 4. MIDNIGHT CELESTIAL STARLIGHT (Starlight & golden bokeh)
+      {
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Deep cosmos gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#0a0912');
+        grad.addColorStop(0.6, '#0f0c18');
+        grad.addColorStop(1, '#06050a');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Draw stardust & golden bokeh circles
+        for (let i = 0; i < 90; i++) {
+          const sx = Math.random() * w;
+          const sy = Math.random() * h;
+          const r = Math.random() * 2 + 0.5;
+          ctx.fillStyle = `rgba(244, 224, 165, ${Math.random() * 0.7 + 0.3})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Bokeh spheres
+        for (let i = 0; i < 15; i++) {
+          const bx = Math.random() * w;
+          const by = Math.random() * h * 0.7 + 100;
+          const br = Math.random() * 35 + 15;
+          const bGrad = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+          bGrad.addColorStop(0, 'rgba(212, 175, 55, 0.15)');
+          bGrad.addColorStop(1, 'transparent');
+          ctx.fillStyle = bGrad;
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw her with soft golden aura
+        const targetH = h * 0.76;
+        const targetW = (img.width / img.height) * targetH;
+        const posX = (w - targetW) / 2;
+        const posY = (h - targetH) / 2 - 10;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(244, 224, 165, 0.4)';
+        ctx.shadowBlur = 35;
+        ctx.drawImage(img, posX, posY, targetW, targetH);
+        ctx.restore();
+
+        // Border & Typography
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
+        ctx.strokeRect(30, 30, w - 60, h - 60);
+
+        ctx.fillStyle = '#d4af37';
+        ctx.font = '600 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.letterSpacing = '5px';
+        ctx.fillText('NUIT ÉTOILÉE', w/2, 75);
+
+        ctx.font = 'italic 28px serif';
+        ctx.fillStyle = '#f7f5f0';
+        ctx.fillText('The Light in My Constellation', w/2, h - 75);
+
+        ctx.font = '400 12px sans-serif';
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.7)';
+        ctx.fillText('EDITION IV  •  CELESTIAL ELEGANCE', w/2, h - 55);
+
+        await saveCanvas('her_portrait_4.png', canvas);
+      }
+
+      // 5. ROYAL ARCH & PALACE ELEGANCE
+      {
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Dark palace stone texture / gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#151210');
+        grad.addColorStop(0.5, '#0d0b0a');
+        grad.addColorStop(1, '#050404');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Draw architectural Neoclassical Arch in fine gold lines
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+        ctx.lineWidth = 1.5;
+
+        // Arch pillars
+        ctx.beginPath();
+        // Left pillar
+        ctx.moveTo(90, h - 110);
+        ctx.lineTo(90, 320);
+        // Arch curve
+        ctx.arc(w/2, 320, w/2 - 90, Math.PI, 0, false);
+        // Right pillar
+        ctx.lineTo(w - 90, h - 110);
+        ctx.stroke();
+
+        // Inner decorative arch
+        ctx.beginPath();
+        ctx.moveTo(105, h - 110);
+        ctx.lineTo(105, 320);
+        ctx.arc(w/2, 320, w/2 - 105, Math.PI, 0, false);
+        ctx.lineTo(w - 105, h - 110);
+        ctx.stroke();
+
+        // Ambient glow within arch
+        const archGlow = ctx.createRadialGradient(w/2, 400, 50, w/2, 400, 300);
+        archGlow.addColorStop(0, 'rgba(212, 175, 55, 0.25)');
+        archGlow.addColorStop(1, 'transparent');
+        ctx.fillStyle = archGlow;
+        ctx.beginPath();
+        ctx.arc(w/2, 400, 300, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw her inside arch
+        const targetH = h * 0.74;
+        const targetW = (img.width / img.height) * targetH;
+        const posX = (w - targetW) / 2;
+        const posY = (h - targetH) / 2 + 10;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(212, 175, 55, 0.35)';
+        ctx.shadowBlur = 30;
+        ctx.drawImage(img, posX, posY, targetW, targetH);
+        ctx.restore();
+
+        // Typography
+        ctx.fillStyle = '#d4af37';
+        ctx.font = '600 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.letterSpacing = '5px';
+        ctx.fillText('PALAIS ROYAL', w/2, 75);
+
+        ctx.font = 'italic 28px serif';
+        ctx.fillStyle = '#f7f5f0';
+        ctx.fillText('Queen of My Heart', w/2, h - 75);
+
+        ctx.font = '400 12px sans-serif';
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.7)';
+        ctx.fillText('EDITION V  •  ETERNAL ADORATION', w/2, h - 55);
+
+        await saveCanvas('her_portrait_5.png', canvas);
+      }
+
+      document.getElementById('status').innerText = 'All 5 luxury portraits rendered and saved!';
+      console.log('DONE!');
+    };
+
+    async function saveCanvas(filename, canvas) {
+      const dataUrl = canvas.toDataURL('image/png');
+      const res = await fetch('/save-portrait', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename, dataUrl })
+      });
+      const json = await res.json();
+      console.log('Saved:', json);
+    }
+  </script>
+</body>
+</html>

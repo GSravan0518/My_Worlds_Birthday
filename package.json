@@ -1,0 +1,33 @@
+{
+  "name": "birthday_surprise",
+  "version": "1.0.0",
+  "description": "A heartfelt, animated, and interactive birthday surprise and romantic confession website designed for the one you love.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.7.0",
+    "canvas-confetti": "^1.9.4",
+    "dotenv": "^18.0.10",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.81.0",
+    "nodemailer": "^10.6.1",
+    "postcss": "^8.5.33",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Happy Birthday, My Queen · 21st.dev & Magic UI</title>
+  <meta name="description" content="A cutting-edge modern motion UI experience inspired by 21st.dev and Magic UI.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Premium Backgrounds: Magic UI Retro Grid + Velvet Aurora Mesh + Film Grain -->
+  <div class="magic-retro-grid">
+    <div class="magic-grid-plane"></div>
+  </div>
+
+  <div class="aurora-mesh">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <div class="film-grain"></div>
+
+  <!-- Background Canvas Sparkles & Meteors -->
+  <canvas id="sparkles-canvas"></canvas>
+  <canvas id="meteors-canvas"></canvas>
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- 21st.dev Cursor Spotlight -->
+  <div class="cursor-spotlight"></div>
+
+  <!-- Magic UI Floating Glass Navbar -->
+  <header class="modern-navbar">
+    <div class="nav-brand">
+      <div class="brand-dot"></div>
+      <span>HAUTE AMOUR · 21ST.DEV</span>
+    </div>
+    <div class="nav-controls">
+      <button class="sound-dock-btn" id="sound-dock-btn" title="Toggle Acoustic Melody">
+        <div class="sound-waves">
+          <div class="sound-bar"></div>
+          <div class="sound-bar"></div>
+          <div class="sound-bar"></div>
+        </div>
+        <span>Melody</span>
+      </button>
+      <button class="gear-btn" id="gear-btn" title="Personalize Names" aria-label="Settings">
+        ⚙
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Layout (Directly Accessible, Zero Blocking Gate) -->
+  <main class="layout-wrapper">
+
+    <!-- Hero Section: Cinematic Spotlight & Layered Depth -->
+    <section class="hero-container">
+      <div class="magic-shiny-pill">
+        <span>✦ SPECIAL BIRTHDAY EDITION ✦</span>
+      </div>
+
+      <h1 class="hero-title-serif">
+        Happy Birthday, <br><span class="magic-shimmer-text recipient-name">My Queen</span>
+      </h1>
+
+      <p class="hero-subtitle-clean">
+        "In a world of billions of souls, true grace is found in only one person."
+      </p>
+
+      <!-- Typing Capsule with Poetic Reflections -->
+      <div class="typing-capsule">
+        <p class="typed-quote-text">
+          <span id="typed-quote-target"></span>
+          <span class="quote-caret"></span>
+        </p>
+      </div>
+
+      <!-- Live Number Ticker Cards -->
+      <div class="number-ticker-group">
+        <div class="ticker-box">
+          <div class="ticker-num" id="ticker-days">0</div>
+          <div class="ticker-title">Days Adored</div>
+        </div>
+        <div class="ticker-box">
+          <div class="ticker-num" id="ticker-hours">00</div>
+          <div class="ticker-title">Hours</div>
+        </div>
+        <div class="ticker-box">
+          <div class="ticker-num" id="ticker-mins">00</div>
+          <div class="ticker-title">Minutes</div>
+        </div>
+        <div class="ticker-box">
+          <div class="ticker-num" id="ticker-secs">00</div>
+          <div class="ticker-title">Seconds</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Magic UI Infinite Marquee Ribbon -->
+    <div class="magic-marquee-section">
+      <div class="marquee-track">
+        <div class="marquee-item"><span class="marquee-star">✦</span> HAPPY BIRTHDAY TO MY QUEEN</div>
+        <div class="marquee-item"><span class="marquee-star">✦</span> TIMELESS ELEGANCE</div>
+        <div class="marquee-item"><span class="marquee-star">✦</span> SOVEREIGN GRACE</div>
+        <div class="marquee-item"><span class="marquee-star">✦</span> THE SMILE THAT CAPTURED MY WORLD</div>
+        <div class="marquee-item"><span class="marquee-star">✦</span> PATIENTLY DEVOTED TO YOU</div>
+        <div class="marquee-item"><span class="marquee-star">✦</span> HAPPY BIRTHDAY TO MY QUEEN</div>
+        <div class="marquee-item"><span class="marquee-star">✦</span> TIMELESS ELEGANCE</div>
+        <div class="marquee-item"><span class="marquee-star">✦</span> SOVEREIGN GRACE</div>
+        <div class="marquee-item"><span class="marquee-star">✦</span> THE SMILE THAT CAPTURED MY WORLD</div>
+        <div class="marquee-item"><span class="marquee-star">✦</span> PATIENTLY DEVOTED TO YOU</div>
+      </div>
+    </div>
+
+    <!-- 21ST.DEV & MAGIC UI QUOTATIONS BENTO GRID (Zero Photos, 100% Poetic Typography) -->
+    <section class="bento-archive-section">
+      <span class="section-eyebrow">WORDS FROM THE HEART</span>
+      <h2 class="section-main-heading">Poetry Penned In Starlight</h2>
+      <p class="section-lead-text">
+        Every line a whisper of adoration. Short reflections dedicated to celebrating your presence, your gentle spirit, and the joy you bring.
+      </p>
+
+      <div class="bento-layout">
+
+        <!-- Card 1 (Col 8) -->
+        <article class="quote-bento-card cell-col-8">
+          <div class="quote-card-header">
+            <span class="quote-badge-tag">✦ 01 · THE ENCOUNTER</span>
+            <span class="quote-mark-icon">“</span>
+          </div>
+          <p class="quote-body-text">
+            "You walked into my life so quietly, and suddenly every love song and starry sky began to make sense."
+          </p>
+          <div class="quote-card-footer">
+            <span class="quote-footer-star">✦</span> MY FAVORITE CHAPTER
+          </div>
+        </article>
+
+        <!-- Card 2 (Col 4) -->
+        <article class="quote-bento-card cell-col-4">
+          <div class="quote-card-header">
+            <span class="quote-badge-tag">✦ 02 · RADIANCE</span>
+            <span class="quote-mark-icon">“</span>
+          </div>
+          <p class="quote-body-text">
+            "Your smile is the gentlest miracle in my entire world."
+          </p>
+          <div class="quote-card-footer">
+            <span class="quote-footer-star">✦</span> PURE LIGHT
+          </div>
+        </article>
+
+        <!-- Card 3 (Col 4) -->
+        <article class="quote-bento-card cell-col-4">
+          <div class="quote-card-header">
+            <span class="quote-badge-tag">✦ 03 · DEVOTION</span>
+            <span class="quote-mark-icon">“</span>
+          </div>
+          <p class="quote-body-text">
+            "No rush, no pressure. True love knows how to wait for something priceless."
+          </p>
+          <div class="quote-card-footer">
+            <span class="quote-footer-star">✦</span> WITH ALL MY PATIENCE
+          </div>
+        </article>
+
+        <!-- Card 4 (Col 8) -->
+        <article class="quote-bento-card cell-col-8">
+          <div class="quote-card-header">
+            <span class="quote-badge-tag">✦ 04 · ANNIVERSAIRE</span>
+            <span class="quote-mark-icon">“</span>
+          </div>
+          <p class="quote-body-text">
+            "May your year be as tender, bright, and extraordinary as the beautiful soul you carry within."
+          </p>
+          <div class="quote-card-footer">
+            <span class="quote-footer-star">✦</span> HAPPY BIRTHDAY, MY QUEEN
+          </div>
+        </article>
+
+        <!-- Card 5 (Col 6) -->
+        <article class="quote-bento-card cell-col-6">
+          <div class="quote-card-header">
+            <span class="quote-badge-tag">✦ 05 · SANCTUARY</span>
+            <span class="quote-mark-icon">“</span>
+          </div>
+          <p class="quote-body-text">
+            "On days when life feels heavy, I will be the one holding an umbrella over your storm."
+          </p>
+          <div class="quote-card-footer">
+            <span class="quote-footer-star">✦</span> ALWAYS BESIDE YOU
+          </div>
+        </article>
+
+        <!-- Card 6 (Col 6) -->
+        <article class="quote-bento-card cell-col-6">
+          <div class="quote-card-header">
+            <span class="quote-badge-tag">✦ 06 · DESTINY</span>
+            <span class="quote-mark-icon">“</span>
+          </div>
+          <p class="quote-body-text">
+            "Loving you is the easiest, most natural thing my heart has ever done."
+          </p>
+          <div class="quote-card-footer">
+            <span class="quote-footer-star">✦</span> UNCONDITIONAL & TRUE
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Interactive 3D Cake (Blow Candle & Wish) -->
+    <section class="cake-section-wrap">
+      <div class="cake-pedestal-box">
+        <span class="section-eyebrow">A CEREMONIAL MOMENT</span>
+        <h2 style="font-family: var(--font-serif); font-size: 2.5rem; color: #fff; margin-bottom: 10px;">
+          Blow The Golden Candle, <span class="recipient-name">Beautiful</span>
+        </h2>
+        <p style="font-size: 1.05rem; color: var(--text-muted); max-width: 580px; margin: 0 auto 15px;">
+          Close your eyes, make your deepest birthday wish, and tap the candle to send your prayer into the universe.
+        </p>
+
+        <div class="cake-stage-box" id="cake-stage-box" title="Tap to blow the candle">
+          <div class="candle-stalk-gold">
+            <div class="flame-amber-neon" id="flame-amber-neon"></div>
+          </div>
+          <div class="cake-top-tier"></div>
+          <div class="cake-bottom-tier"></div>
+          <div class="cake-plate-gold"></div>
+        </div>
+
+        <button class="shimmer-action-btn" id="blow-candle-btn">
+          Blow The Candle & Make A Wish
+        </button>
+
+        <div class="wish-reveal-box" id="wish-reveal-box">
+          ✨ Your birthday wish has been sealed with the stars ✨<br>
+          <span style="font-size: 1.25rem; color: #fff; font-family: var(--font-sans); font-weight: 400;">
+            "May this year bestow upon you boundless happiness, peace of mind, and radiant health."
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flip Cards: Quotations & Vows -->
+    <section class="vows-section-wrap">
+      <span class="section-eyebrow">MEMORIES & VOWS</span>
+      <h2 class="section-main-heading">Words Penned For You</h2>
+      <p class="section-lead-text">
+        Hover or tap each card to flip and discover the sincere thoughts held quietly in my heart.
+      </p>
+
+      <div class="flip-matrix-grid">
+
+        <!-- Card 1 -->
+        <div class="vow-flip-card">
+          <div class="vow-flip-inner">
+            <div class="vow-front-face">
+              <span class="vow-chap-num">01 · REVELATION</span>
+              <h3 class="vow-card-title">The Day You Arrived</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem;">Why this date marks the calendar of my heart.</p>
+              <span class="vow-hint">Hover to Flip ↻</span>
+            </div>
+            <div class="vow-back-face">
+              <p class="vow-quote-prose">
+                "Your existence made this earth gentler, warmer, and endlessly brighter. Celebrating your birthday is my highest joy."
+              </p>
+              <span class="vow-sign">— Always Yours</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="vow-flip-card">
+          <div class="vow-flip-inner">
+            <div class="vow-front-face">
+              <span class="vow-chap-num">02 · DEVOTION</span>
+              <h3 class="vow-card-title">Why I Will Wait</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem;">True affection requires neither hurry nor force.</p>
+              <span class="vow-hint">Hover to Flip ↻</span>
+            </div>
+            <div class="vow-back-face">
+              <p class="vow-quote-prose">
+                "I know your heart takes time, and that only makes you more priceless. True love never rushes; it stays patient and true."
+              </p>
+              <span class="vow-sign">— My Patient Promise</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="vow-flip-card">
+          <div class="vow-flip-inner">
+            <div class="vow-front-face">
+              <span class="vow-chap-num">03 · FAITH</span>
+              <h3 class="vow-card-title">Unshakable Faith</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem;">Even on days when the world feels heavy.</p>
+              <span class="vow-hint">Hover to Flip ↻</span>
+            </div>
+            <div class="vow-back-face">
+              <p class="vow-quote-prose">
+                "Whenever doubts creep in, remember that I believe in your dreams, your wisdom, and your light with my entire heart."
+              </p>
+              <span class="vow-sign">— Your Biggest Cheerleader</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="vow-flip-card">
+          <div class="vow-flip-inner">
+            <div class="vow-front-face">
+              <span class="vow-chap-num">04 · SANCTUARY</span>
+              <h3 class="vow-card-title">The Safe Harbor</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem;">A promise of comfort through every season.</p>
+              <span class="vow-hint">Hover to Flip ↻</span>
+            </div>
+            <div class="vow-back-face">
+              <p class="vow-quote-prose">
+                "I promise you respect that never wavers, comfort when you are tired, and a loyalty that asks for nothing but your smile."
+              </p>
+              <span class="vow-sign">— Forever & Always</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- THE PROPOSAL STAGE: Border Beam Card & Motion Primitives -->
+    <section class="proposal-stage-wrap">
+      <div class="proposal-glass-pod">
+        <div class="proposal-ring-emblem">💍</div>
+
+        <h2 class="proposal-headline-lg">
+          Will You Give Us A Chance, <br><span class="magic-shimmer-text recipient-name">My Queen</span>?
+        </h2>
+
+        <p class="proposal-copy-lead">
+          I asked you once, and I know your heart is still considering the path ahead. Today is wholly about honoring your birthday, with zero pressure and complete respect. But if my life could receive one blessing... it would be the privilege of holding your hand through every chapter ahead.
+        </p>
+
+        <div class="proposal-buttons-cluster">
+          <button class="btn-yes-radiant" id="btn-yes-radiant">
+            Yes, I Am Yours 👑💍
+          </button>
+          <button class="btn-evasive-motion" id="btn-evasive-motion">
+            Pursue Me First 🙈
+          </button>
+        </div>
+
+        <div>
+          <button class="btn-patience-gentle" id="btn-patience-gentle">
+            🕊️ Still Deciding? Read My Birthday Promise Of Patience
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Celebration Modal Dialog -->
+  <div class="modal-backdrop-wrap" id="modal-celebration">
+    <div class="modal-card-box">
+      <button class="modal-dismiss-btn" id="modal-celebration-close">&times;</button>
+      <div class="modal-symbol">✦ 💍 ✦</div>
+      <h3 class="modal-title-serif">Certificate of Eternal Love</h3>
+
+      <div class="modal-names-banner">
+        <span class="sender-name">Yours Truly</span> &nbsp;✦&nbsp; <span class="recipient-name">My Queen</span>
+      </div>
+
+      <p class="modal-prose-body">
+        "On this unforgettable birthday, two souls stepped into a sacred adventure: to love without condition, to safeguard each other's dreams, and to choose each other through every sunrise."
+      </p>
+
+      <div>
+        <a id="modal-whatsapp-link" href="#" target="_blank" class="whatsapp-action-btn">
+          <span>💬</span> Send Him A Sweet "YES!" on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Patience Vow Modal Dialog -->
+  <div class="modal-backdrop-wrap" id="modal-patience">
+    <div class="modal-card-box">
+      <button class="modal-dismiss-btn" id="modal-patience-close">&times;</button>
+      <div class="modal-symbol">🕊️</div>
+      <h3 class="modal-title-serif" style="font-size: 1.8rem;">Take All The Time You Need</h3>
+
+      <p class="modal-prose-body" style="text-align: left; padding: 10px 12px;">
+        "I want you to know from the absolute depth of my heart: you never have to feel rushed, conflicted, or pressured. Genuine love is patient; it does not demand an answer on an arbitrary clock.<br><br>
+        Today is your birthday, and my only true desire is to see you peaceful, radiant, and smiling. Take whatever time your heart needs. Until then, and forever onward, I remain your devoted companion, your confidant, and the one who will always celebrate you."
+      </p>
+
+      <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--gold-primary); margin-top: 10px;">
+        — Happy Birthday, With All My Respect & Patience ✦
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Dialog -->
+  <div class="modal-backdrop-wrap" id="modal-settings">
+    <div class="modal-card-box" style="max-width: 480px; text-align: left;">
+      <button class="modal-dismiss-btn" id="modal-settings-close">&times;</button>
+      <h3 class="modal-title-serif" style="text-align: center; font-size: 1.8rem; margin-bottom: 20px;">
+        ✦ Personalize Names ✦
+      </h3>
+      <form id="modal-settings-form">
+        <div style="margin-bottom: 16px;">
+          <label style="font-size: 0.82rem; font-weight: 600; color: var(--gold-primary);">Her Name / Title:</label>
+          <input type="text" id="input-her-name" class="modal-input-field" required placeholder="e.g. My Queen, Priya, Ananya...">
+        </div>
+        <div style="margin-bottom: 16px;">
+          <label style="font-size: 0.82rem; font-weight: 600; color: var(--gold-primary);">Your Name:</label>
+          <input type="text" id="input-his-name" class="modal-input-field" required placeholder="e.g. Rahul, Yours Truly...">
+        </div>
+        <div style="margin-bottom: 24px;">
+          <label style="font-size: 0.82rem; font-weight: 600; color: var(--gold-primary);">Special Date:</label>
+          <input type="date" id="input-start-date" class="modal-input-field">
+        </div>
+        <button type="submit" class="shimmer-action-btn" style="width: 100%; margin: 0;">Save With Love ✦</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modern Footer -->
+  <footer class="footer-wrap">
+    <div class="footer-brand">HAUTE AMOUR · 21ST.DEV</div>
+    <p class="footer-credits">
+      Curated with devotion for <span class="recipient-name">My Birthday Queen</span>
+    </p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
