@@ -1,77 +1,56 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export const CustomCursor: React.FC = () => {
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [ringPos, setRingPos] = useState({ x: -100, y: -100 });
-  const [isHovered, setIsHovered] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const dotRef = useRef<HTMLDivElement | null>(null);
+  const ringRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    // Only show on desktop devices with fine pointer (not on mobile/touch)
+    // Only run on desktop devices with mouse
+    if (typeof window === 'undefined') return;
     if (window.matchMedia('(pointer: coarse)').matches) return;
 
-    setIsVisible(true);
-
-    const handleMouseMove = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-
-    // Smooth lerp animation for the trailing ring
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
     let animId: number;
-    let rx = ringPos.x;
-    let ry = ringPos.y;
 
-    const loop = () => {
-      rx += (pos.x - rx) * 0.16;
-      ry += (pos.y - ry) * 0.16;
-      setRingPos({ x: rx, y: ry });
-      animId = requestAnimationFrame(loop);
-    };
-
-    animId = requestAnimationFrame(loop);
-
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (
-        target?.closest('button') ||
-        target?.closest('a') ||
-        target?.closest('.interactive-card') ||
-        target?.closest('input') ||
-        target?.closest('textarea')
-      ) {
-        setIsHovered(true);
-      } else {
-        setIsHovered(false);
+    const onMouseMove = (e: MouseEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
       }
     };
 
-    window.addEventListener('mouseover', handleMouseOver);
+    const render = () => {
+      ringX += (mouseX - ringX) * 0.15;
+      ringY += (mouseY - ringY) * 0.15;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+      }
+      animId = requestAnimationFrame(render);
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    animId = requestAnimationFrame(render);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseover', handleMouseOver);
+      window.removeEventListener('mousemove', onMouseMove);
       cancelAnimationFrame(animId);
     };
-  }, [pos.x, pos.y]);
-
-  if (!isVisible) return null;
+  }, []);
 
   return (
-    <>
-      {/* Center point in dusty rosewood */}
+    <div className="hidden md:block pointer-events-none fixed inset-0 z-[999999] overflow-hidden" aria-hidden="true">
       <div
-        className="fixed w-1.5 h-1.5 bg-[#e0a6b7] rounded-full pointer-events-none z-[999999] -translate-x-1/2 -translate-y-1/2 shadow-[0_0_8px_#e0a6b7]"
-        style={{ left: `${pos.x}px`, top: `${pos.y}px` }}
+        ref={dotRef}
+        className="absolute top-0 left-0 w-2 h-2 -ml-1 -mt-1 rounded-full bg-[#e0a6b7] shadow-[0_0_8px_#e0a6b7] will-change-transform"
       />
-      {/* Outer subtle ring in wine/rosewood */}
       <div
-        className={`fixed border border-[#d48ca0]/40 rounded-full pointer-events-none z-[999998] -translate-x-1/2 -translate-y-1/2 transition-[width,height,border-color,background] duration-300 ease-out ${
-          isHovered ? 'w-14 h-14 border-[#e0a6b7] bg-[#e0a6b7]/10' : 'w-8 h-8'
-        }`}
-        style={{ left: `${ringPos.x}px`, top: `${ringPos.y}px` }}
+        ref={ringRef}
+        className="absolute top-0 left-0 w-8 h-8 -ml-4 -mt-4 rounded-full border border-[#d48ca0]/50 will-change-transform"
       />
-    </>
+    </div>
   );
 };
