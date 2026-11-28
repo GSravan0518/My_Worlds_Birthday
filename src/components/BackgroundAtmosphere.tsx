@@ -36,16 +36,15 @@ export const BackgroundAtmosphere: React.FC = () => {
 
     const initStars = () => {
       stars = [];
-      // Adjust particle count for mobile vs desktop for optimal performance
       const isMobile = width < 640;
-      const count = isMobile ? 35 : Math.min(Math.floor((width * height) / 12000), 75);
+      const count = isMobile ? 25 : Math.min(Math.floor((width * height) / 16000), 50);
       for (let i = 0; i < count; i++) {
         stars.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          size: Math.random() * 1.4 + 0.3,
+          size: Math.random() * 1.2 + 0.3,
           speedY: Math.random() * -0.15 - 0.03,
-          speedX: Math.random() * 0.14 - 0.07,
+          speedX: Math.random() * 0.12 - 0.06,
           alpha: Math.random() * 0.6 + 0.2,
           twinkleSpeed: Math.random() * 0.015 + 0.008
         });
@@ -57,7 +56,8 @@ export const BackgroundAtmosphere: React.FC = () => {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      stars.forEach((star) => {
+      for (let i = 0; i < stars.length; i++) {
+        const star = stars[i];
         star.y += star.speedY;
         star.x += star.speedX;
         star.alpha += star.twinkleSpeed;
@@ -70,12 +70,9 @@ export const BackgroundAtmosphere: React.FC = () => {
         const currentAlpha = Math.abs(Math.sin(star.alpha)) * 0.5 + 0.15;
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-        // Soft pearl/rosewood particle color (no harsh yellow gold)
         ctx.fillStyle = `rgba(240, 218, 226, ${currentAlpha})`;
-        ctx.shadowBlur = 4;
-        ctx.shadowColor = '#d994a7';
         ctx.fill();
-      });
+      }
 
       animId = requestAnimationFrame(render);
     };
@@ -90,23 +87,23 @@ export const BackgroundAtmosphere: React.FC = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {/* Deep Burgundy & Rosewood Ambient Glows (Natural & Subtle) */}
+      {/* Deep Burgundy & Rosewood Ambient Glows (GPU-friendly radial gradients with zero filter blur) */}
       <div 
-        className="absolute -top-[15%] left-[10%] w-[450px] sm:w-[650px] h-[450px] sm:h-[650px] rounded-full blur-[120px] sm:blur-[160px] opacity-35"
+        className="absolute -top-[10%] left-[5%] w-[450px] sm:w-[650px] h-[450px] sm:h-[650px] rounded-full opacity-40"
         style={{
-          background: 'radial-gradient(circle, rgba(140, 38, 77, 0.45) 0%, rgba(77, 16, 43, 0.25) 50%, transparent 75%)'
+          background: 'radial-gradient(circle, rgba(140, 38, 77, 0.4) 0%, rgba(77, 16, 43, 0.15) 45%, transparent 70%)'
         }}
       />
       <div 
-        className="absolute top-[35%] -right-[15%] w-[400px] sm:w-[580px] h-[400px] sm:h-[580px] rounded-full blur-[110px] sm:blur-[150px] opacity-25"
+        className="absolute top-[35%] -right-[10%] w-[400px] sm:w-[580px] h-[400px] sm:h-[580px] rounded-full opacity-35"
         style={{
-          background: 'radial-gradient(circle, rgba(168, 55, 96, 0.35) 0%, rgba(45, 12, 28, 0.3) 60%, transparent 75%)'
+          background: 'radial-gradient(circle, rgba(168, 55, 96, 0.35) 0%, rgba(45, 12, 28, 0.15) 50%, transparent 70%)'
         }}
       />
       <div 
-        className="absolute -bottom-[10%] left-[20%] w-[500px] sm:w-[700px] h-[500px] sm:h-[700px] rounded-full blur-[130px] sm:blur-[170px] opacity-30"
+        className="absolute -bottom-[10%] left-[15%] w-[500px] sm:w-[700px] h-[500px] sm:h-[700px] rounded-full opacity-35"
         style={{
-          background: 'radial-gradient(circle, rgba(92, 22, 53, 0.4) 0%, rgba(31, 8, 20, 0.25) 60%, transparent 75%)'
+          background: 'radial-gradient(circle, rgba(92, 22, 53, 0.35) 0%, rgba(31, 8, 20, 0.15) 50%, transparent 70%)'
         }}
       />
 

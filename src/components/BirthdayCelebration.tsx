@@ -43,9 +43,9 @@ export const BirthdayCelebration: React.FC = () => {
     <section id="birthday-celebration" className="relative py-24 sm:py-32 px-4 sm:px-6 max-w-5xl mx-auto text-center">
       {/* Background Subtle Burgundy Lighting */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[750px] h-[340px] sm:h-[550px] rounded-full blur-[110px] sm:blur-[170px] opacity-30 pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[750px] h-[340px] sm:h-[550px] rounded-full opacity-35 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(168, 55, 96, 0.4) 0%, rgba(61, 16, 38, 0.6) 45%, transparent 75%)'
+          background: 'radial-gradient(circle, rgba(168, 55, 96, 0.35) 0%, rgba(61, 16, 38, 0.2) 45%, transparent 70%)'
         }}
       />
 

@@ -27,8 +27,8 @@ export const JoyDispenser: React.FC = () => {
     <section id="joy" className="relative py-20 sm:py-28 px-4 sm:px-6 max-w-4xl mx-auto">
       {/* Background Soft Glow */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[600px] h-[320px] sm:h-[450px] rounded-full blur-[100px] sm:blur-[160px] opacity-25 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(168, 55, 96, 0.45) 0%, transparent 75%)' }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[600px] h-[320px] sm:h-[450px] rounded-full opacity-30 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(168, 55, 96, 0.35) 0%, transparent 70%)' }}
       />
 
       {/* Header */}

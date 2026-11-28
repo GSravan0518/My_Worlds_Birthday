@@ -16,8 +16,8 @@ export const PolaroidTiltGallery: React.FC = () => {
     <section id="gallery" className="relative py-20 sm:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
       {/* Background Subtle Berry Glow */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[650px] h-[340px] sm:h-[450px] rounded-full blur-[110px] sm:blur-[160px] opacity-20 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(168, 55, 96, 0.4) 0%, transparent 75%)' }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[650px] h-[340px] sm:h-[450px] rounded-full opacity-25 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(168, 55, 96, 0.3) 0%, transparent 70%)' }}
       />
 
       {/* Header */}

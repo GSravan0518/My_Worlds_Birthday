@@ -51,8 +51,8 @@ export const FinalSurprise: React.FC = () => {
     <section id="final-surprise" className="relative py-24 sm:py-32 px-4 sm:px-6 text-center max-w-4xl mx-auto">
       {/* Ambient background glow */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[650px] h-[320px] sm:h-[550px] rounded-full blur-[110px] sm:blur-[160px] opacity-25 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(168,55,96,0.35) 0%, rgba(45,12,28,0.5) 50%, transparent 75%)' }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[650px] h-[320px] sm:h-[550px] rounded-full opacity-30 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(168,55,96,0.35) 0%, rgba(45,12,28,0.2) 45%, transparent 70%)' }}
       />
 
       <div className="relative">

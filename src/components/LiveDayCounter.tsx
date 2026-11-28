@@ -20,8 +20,8 @@ export const LiveDayCounter: React.FC = () => {
     <section id="journey-counter" className="relative py-20 sm:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
       {/* Background Subtle Burgundy Glow */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[700px] h-[320px] sm:h-[350px] rounded-full blur-[110px] sm:blur-[150px] opacity-25 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(168, 55, 96, 0.35) 0%, transparent 70%)' }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[700px] h-[320px] sm:h-[350px] rounded-full opacity-30 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(168, 55, 96, 0.3) 0%, transparent 70%)' }}
       />
 
       <div className="relative text-center">

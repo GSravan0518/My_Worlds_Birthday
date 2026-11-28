@@ -57,8 +57,8 @@ export const BirthdayCandleBlow: React.FC = () => {
     <section id="candle" className="relative py-20 sm:py-28 px-4 sm:px-6 max-w-4xl mx-auto text-center">
       {/* Background Glow */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[650px] h-[340px] sm:h-[550px] rounded-full blur-[110px] sm:blur-[170px] opacity-30 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(168, 55, 96, 0.45) 0%, transparent 75%)' }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[650px] h-[340px] sm:h-[550px] rounded-full opacity-35 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(168, 55, 96, 0.35) 0%, transparent 70%)' }}
       />
 
       <div className="relative p-6 sm:p-12 md:p-16 rounded-[32px] sm:rounded-[40px] bg-[#230c1d]/90 border border-[#e0a6b7]/30 shadow-[0_20px_70px_rgba(0,0,0,0.7)]">

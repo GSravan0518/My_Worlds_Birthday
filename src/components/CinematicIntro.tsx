@@ -36,9 +36,9 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onEnter, isOpen 
         >
           {/* Subtle Burgundy & Rosewood Ambient Orbs */}
           <div 
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[650px] h-[340px] sm:h-[650px] rounded-full blur-[100px] sm:blur-[160px] opacity-35 pointer-events-none"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[650px] h-[340px] sm:h-[650px] rounded-full opacity-35 pointer-events-none"
             style={{
-              background: 'radial-gradient(circle, rgba(168, 55, 96, 0.45) 0%, rgba(56, 14, 33, 0.6) 45%, transparent 75%)'
+              background: 'radial-gradient(circle, rgba(168, 55, 96, 0.45) 0%, rgba(56, 14, 33, 0.25) 45%, transparent 70%)'
             }}
           />
 

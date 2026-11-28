@@ -12,9 +12,9 @@ export const PreciousExistence: React.FC = () => {
     <section id="precious-existence" className="relative py-20 sm:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
       {/* Background Subtle Burgundy Aura */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[750px] h-[340px] sm:h-[600px] rounded-full blur-[110px] sm:blur-[180px] opacity-25 pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[750px] h-[340px] sm:h-[600px] rounded-full opacity-30 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(168, 55, 96, 0.4) 0%, rgba(56, 14, 33, 0.5) 50%, transparent 75%)'
+          background: 'radial-gradient(circle, rgba(168, 55, 96, 0.35) 0%, rgba(56, 14, 33, 0.2) 45%, transparent 70%)'
         }}
       />
 

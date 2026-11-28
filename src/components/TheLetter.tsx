@@ -10,9 +10,9 @@ export const TheLetter: React.FC = () => {
     <section id="the-letter" className="relative py-20 sm:py-28 px-4 sm:px-6 max-w-4xl mx-auto">
       {/* Background Subtle Burgundy Glow */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[650px] h-[320px] sm:h-[550px] rounded-full blur-[110px] sm:blur-[160px] opacity-25 pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[650px] h-[320px] sm:h-[550px] rounded-full opacity-30 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(140, 38, 77, 0.45) 0%, rgba(45, 12, 28, 0.5) 50%, transparent 75%)'
+          background: 'radial-gradient(circle, rgba(140, 38, 77, 0.35) 0%, rgba(45, 12, 28, 0.15) 50%, transparent 70%)'
         }}
       />
 
