@@ -4,7 +4,9 @@
   "description": "A heartfelt, animated, and interactive birthday surprise and romantic confession website designed for the one you love.",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "start": "node server.js"
   },
   "keywords": [],
