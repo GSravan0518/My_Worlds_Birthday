@@ -13,7 +13,7 @@ const nodemailer = require('nodemailer');
 
 const SENDER_EMAIL = process.env.SMTP_USER || 'sravankumargummalla@gmail.com';
 const RECIPIENT_EMAIL = process.env.RECIPIENT_EMAIL || 'rangalakshmigottapu51@gmail.com';
-const WEBSITE_URL = process.env.WEBSITE_URL || 'https://myworldsbirthdaysurprise-peniel-technical-team.vercel.app';
+const WEBSITE_URL = process.env.WEBSITE_URL || 'https://myworldsbirthdaysurprise.vercel.app';
 
 const DAILY_QUOTES = [
   {

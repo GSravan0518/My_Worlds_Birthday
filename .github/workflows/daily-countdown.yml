@@ -31,5 +31,5 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS || 'xbqenxijzeyvdobt' }}
           RECIPIENT_EMAIL: rangalakshmigottapu51@gmail.com
           EMAIL_TEST_MODE: 'false'
-          WEBSITE_URL: https://myworldsbirthdaysurprise-peniel-technical-team.vercel.app
+          WEBSITE_URL: https://myworldsbirthdaysurprise.vercel.app
         run: node scripts/dailyCountdownMailer.js
