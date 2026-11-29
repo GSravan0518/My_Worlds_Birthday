@@ -11,9 +11,9 @@
 require('dotenv').config();
 const nodemailer = require('nodemailer');
 
-const SENDER_EMAIL = process.env.SMTP_USER || 'sravandanger99@gmail.com';
+const SENDER_EMAIL = process.env.SMTP_USER || 'sravankumargummalla@gmail.com';
 const RECIPIENT_EMAIL = process.env.RECIPIENT_EMAIL || 'rangalakshmigottapu51@gmail.com';
-const WEBSITE_URL = process.env.WEBSITE_URL || 'http://localhost:3000';
+const WEBSITE_URL = process.env.WEBSITE_URL || 'https://myworldsbirthdaysurprise-peniel-technical-team.vercel.app';
 
 const DAILY_QUOTES = [
   {
@@ -170,9 +170,13 @@ const DAILY_QUOTES = [
 
 function getQuoteForToday() {
   const now = new Date();
-  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const monthStr = monthNames[now.getMonth()];
-  const dateStr = `${monthStr} ${now.getDate()}`;
+  // Always evaluate date in Indian Standard Time (IST)
+  const istFormatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kolkata',
+    month: 'short',
+    day: 'numeric'
+  });
+  const dateStr = istFormatter.format(now); // e.g. "Nov 29"
 
   const match = DAILY_QUOTES.find(q => q.date === dateStr);
   return match || DAILY_QUOTES[0];

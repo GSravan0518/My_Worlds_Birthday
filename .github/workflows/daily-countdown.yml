@@ -1,0 +1,35 @@
+name: Daily Birthday Countdown Email (9:00 AM IST)
+
+on:
+  schedule:
+    # 03:30 UTC is exactly 09:00 AM Indian Standard Time (IST)
+    - cron: '30 3 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab anytime
+
+jobs:
+  send-daily-quote:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Dispatch Daily Email (09:00 AM IST)
+        env:
+          SMTP_HOST: smtp.gmail.com
+          SMTP_PORT: 465
+          SMTP_SECURE: 'true'
+          SMTP_USER: sravankumargummalla@gmail.com
+          SMTP_PASS: ${{ secrets.SMTP_PASS || 'xbqenxijzeyvdobt' }}
+          RECIPIENT_EMAIL: rangalakshmigottapu51@gmail.com
+          EMAIL_TEST_MODE: 'false'
+          WEBSITE_URL: https://myworldsbirthdaysurprise-peniel-technical-team.vercel.app
+        run: node scripts/dailyCountdownMailer.js
